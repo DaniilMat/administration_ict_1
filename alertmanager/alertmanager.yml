@@ -1,0 +1,6 @@
+route:
+  receiver: webhook
+receivers:
+  - name: webhook
+    webhook_configs:
+      - url: "https://webhook.site/9e1bdcd1-9be8-4584-b09c-6c0dcb21e292"

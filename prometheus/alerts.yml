@@ -1,0 +1,25 @@
+groups:
+  - name: demo-service
+    rules:
+      - alert: HighErrorRate
+        expr: sum(rate(http_errors_total[1m])) / sum(rate(http_requests_total[1m])) > 0.05
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Доля ошибок выше 5%"
+      - alert: HighRequestsRate
+        expr: sum(rate(http_requests_total[1m])) > 42
+        for: 30s
+        labels:
+          severity: info
+        annotations:
+          summary: "Сумма запросов превышает 42"
+      - alert: HighPing
+        expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[1m]))) > 1
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Время ожидания превышает 1 секунду"
+
