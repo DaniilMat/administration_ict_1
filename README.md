@@ -1,6 +1,7 @@
 # Лабораторная работа №1. Мониторинг
 
-![Постарался](images/sticker.png)
+<img src="images/sticker.png" alt="drawing" width="200"/>
+
 
 ## 1 Сервис
 Сгенерировал микро HTTP-сервис:
